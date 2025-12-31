@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropFlow | Smart Farming Companion</title>
+    <meta name="description"
+        content="AI-powered crop intelligence for Indian farmers. Get today's irrigation and fertilization advice in 5 seconds.">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- PDF Export Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- DOCX Export Library (supports Unicode/native languages) -->
+    <script src="https://unpkg.com/docx@8.2.3/build/index.umd.js"></script>
+    <script src="https://unpkg.com/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <header class="main-header">
+        <div class="nav-container">
+            <a href="{{ url_for('home') }}" class="nav-logo">
+                <span class="logo-text">🌾 CropFlow</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <nav class="nav-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('features') }}">Features</a>
+                <a href="{{ url_for('accuracy') }}">Accuracy</a>
+                <div class="dropdown">
+                    <a href="#" class="dropbtn">Details <i class="fa-solid fa-chevron-down"></i></a>
+                    <div class="dropdown-content">
+                        <a href="{{ url_for('modals') }}">Modals</a>
+                        <a href="{{ url_for('output_structure') }}">Output Structure</a>
+                        <a href="{{ url_for('project_details') }}">Project Details</a>
+                    </div>
+                </div>
+                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('contact') }}">Contact</a>
+            </nav>
+
+            <div class="nav-actions">
+                <!-- Language Selector -->
+                <div class="language-selector" id="languageSelector">
+                    <button class="lang-btn" onclick="toggleLanguageDropdown()">
+                        <i class="fa-solid fa-globe"></i>
+                        <span id="currentLangName">English</span>
+                        <i class="fa-solid fa-chevron-down lang-arrow"></i>
+                    </button>
+                    <div class="lang-dropdown" id="langDropdown">
+                        <div class="lang-dropdown-header">
+                            <i class="fa-solid fa-language"></i> Select Language
+                        </div>
+                        <div class="lang-option" data-lang="en" onclick="setLanguage('en', 'English')">
+                            <span class="lang-flag">🇬🇧</span> English
+                        </div>
+                        <div class="lang-option" data-lang="hi" onclick="setLanguage('hi', 'हिंदी')">
+                            <span class="lang-flag">🇮🇳</span> हिंदी (Hindi)
+                        </div>
+                        <div class="lang-divider"></div>
+                        <div class="lang-section-title">Regional Languages</div>
+                        <div class="lang-option" data-lang="mr" onclick="setLanguage('mr', 'मराठी')">
+                            <span class="lang-flag">🏛️</span> मराठी (Marathi)
+                        </div>
+                        <div class="lang-option" data-lang="ta" onclick="setLanguage('ta', 'தமிழ்')">
+                            <span class="lang-flag">🏛️</span> தமிழ் (Tamil)
+                        </div>
+                        <div class="lang-option" data-lang="te" onclick="setLanguage('te', 'తెలుగు')">
+                            <span class="lang-flag">🏛️</span> తెలుగు (Telugu)
+                        </div>
+                        <div class="lang-option" data-lang="bn" onclick="setLanguage('bn', 'বাংলা')">
+                            <span class="lang-flag">🏛️</span> বাংলা (Bengali)
+                        </div>
+                        <div class="lang-option" data-lang="gu" onclick="setLanguage('gu', 'ગુજરાતી')">
+                            <span class="lang-flag">🏛️</span> ગુજરાતી (Gujarati)
+                        </div>
+                        <div class="lang-option" data-lang="kn" onclick="setLanguage('kn', 'ಕನ್ನಡ')">
+                            <span class="lang-flag">🏛️</span> ಕನ್ನಡ (Kannada)
+                        </div>
+                        <div class="lang-option" data-lang="ml" onclick="setLanguage('ml', 'മലയാളം')">
+                            <span class="lang-flag">🏛️</span> മലയാളം (Malayalam)
+                        </div>
+                        <div class="lang-option" data-lang="pa" onclick="setLanguage('pa', 'ਪੰਜਾਬੀ')">
+                            <span class="lang-flag">🏛️</span> ਪੰਜਾਬੀ (Punjabi)
+                        </div>
+                        <div class="lang-option" data-lang="or" onclick="setLanguage('or', 'ଓଡ଼ିଆ')">
+                            <span class="lang-flag">🏛️</span> ଓଡ଼ିଆ (Odia)
+                        </div>
+                    </div>
+                </div>
+
+                <a href="{{ url_for('profile') }}" class="profile-btn" title="Profile">
+                    <i class="fa-solid fa-user-circle"></i>
+                    <span class="profile-text">Profile</span>
+                </a>
+                <!-- Mobile Menu Button -->
+                <button class="hamburger-btn" id="mobileMenuBtn">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#" class="mobile-close-btn" id="mobileMenuClose">&times;</a>
+            <a href="{{ url_for('home') }}" class="mobile-link">Home</a>
+            <a href="{{ url_for('features') }}" class="mobile-link">Features</a>
+            <a href="{{ url_for('accuracy') }}" class="mobile-link">Accuracy</a>
+            <a href="{{ url_for('modals') }}" class="mobile-link">Modals</a>
+            <a href="{{ url_for('output_structure') }}" class="mobile-link">Output Structure</a>
+            <a href="{{ url_for('project_details') }}" class="mobile-link">Project Details</a>
+            <a href="{{ url_for('about') }}" class="mobile-link">About</a>
+            <a href="{{ url_for('contact') }}" class="mobile-link">Contact</a>
+            <a href="{{ url_for('profile') }}" class="mobile-link profile-link"><i class="fa-solid fa-user"></i>
+                Profile</a>
+        </div>
+    </header>
+
+    <div class="app-container">
+        {% block content %}{% endblock %}
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-wave">
+                <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                    preserveAspectRatio="none">
+                    <path
+                        d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+                        class="shape-fill"></path>
+                </svg>
+            </div>
+
+            <div class="footer-content-wrapper">
+                <div class="footer-top-grid">
+                    <!-- Brand Column -->
+                    <div class="footer-brand">
+                        <h2><i class="fa-solid fa-seedling"></i> CropFlow</h2>
+                        <p>Empowering 50,000+ Indian farmers with AI-driven insights. Bridging the gap between
+                            traditional wisdom and modern technology for a sustainable future.</p>
+                        <div class="footer-social">
+                            <a href="#" class="social-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#" class="social-btn"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="footer-links">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="{{ url_for('home') }}">Home Analysis</a></li>
+                            <li><a href="{{ url_for('features') }}">Our Features</a></li>
+                            <li><a href="{{ url_for('accuracy') }}">Model Accuracy</a></li>
+                            <li><a href="{{ url_for('about') }}">About Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Support -->
+                    <div class="footer-links">
+                        <h3>Support</h3>
+                        <ul>
+                            <li><a href="{{ url_for('contact') }}">Help Center</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Community Forum</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="footer-newsletter">
+                        <h3>Stay Updated</h3>
+                        <p>Get the latest farming tips and government scheme updates directly in your inbox.</p>
+                        <form class="newsletter-form"
+                            onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+                            <input type="email" placeholder="Enter your email" required>
+                            <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="footer-bottom-bar">
+                    <p>🌾 CropFlow © 2024 | Made with ❤️ for Indian Agriculture</p>
+                    <div class="footer-legal">
+                        <a href="#">Privacy</a>
+                        <a href="#">Terms</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Farmi Chatbot UI -->
+    <div class="farmi-chat-container" id="farmiChat">
+        <!-- Floating Chat Button -->
+        <button class="farmi-chat-button" id="farmiChatButton" onclick="toggleFarmiChat()">
+            <div class="farmi-avatar">
+                <span>🌾</span>
+            </div>
+            <div class="farmi-pulse"></div>
+        </button>
+
+        <!-- Chat Window -->
+        <div class="farmi-chat-window hidden" id="farmiChatWindow">
+            <!-- Chat Header -->
+            <div class="farmi-header">
+                <div class="farmi-header-info">
+                    <div class="farmi-header-avatar">🌾</div>
+                    <div class="farmi-header-text">
+                        <h4>Farmi</h4>
+                        <span class="farmi-status"><span class="status-dot online"></span> AI Farming Assistant</span>
+                    </div>
+                </div>
+                <button class="farmi-close-btn" onclick="toggleFarmiChat()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="farmi-quick-actions" id="farmiQuickActions">
+                <button class="quick-action-btn" onclick="sendQuickAction('schemes')">
+                    <i class="fa-solid fa-file-invoice"></i> Govt Schemes
+                </button>
+                <button class="quick-action-btn" onclick="sendQuickAction('tips')">
+                    <i class="fa-solid fa-lightbulb"></i> Farming Tips
+                </button>
+                <button class="quick-action-btn" onclick="sendQuickAction('analyze')">
+                    <i class="fa-solid fa-chart-line"></i> How to Analyze
+                </button>
+                <button class="quick-action-btn" onclick="sendQuickAction('crops')">
+                    <i class="fa-solid fa-seedling"></i> Crop Selection
+                </button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="farmi-messages" id="farmiMessages">
+                <!-- Welcome Message - Will be dynamically updated by JS -->
+                <div class="farmi-message bot" id="farmiWelcomeMessage">
+                    <div class="message-avatar">🌾</div>
+                    <div class="message-content">
+                        <p>🌾 <strong id="farmiGreeting">Hello!</strong></p>
+                        <p>I'm Farmi, your AI farming assistant. I can help you with:</p>
+                        <ul>
+                            <li>📋 Government schemes (PM-KISAN, PMFBY, etc.)</li>
+                            <li>🌱 Farming tips & crop advice</li>
+                            <li>💧 Irrigation & fertilizer guidance</li>
+                            <li>🌤️ Weather impact on crops</li>
+                        </ul>
+                        <p>Use the buttons above or ask me anything!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="farmi-typing hidden" id="farmiTyping">
+                <div class="message-avatar">🌾</div>
+                <div class="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="farmi-input-container">
+                <button class="farmi-voice-btn" id="farmiVoiceBtn" onclick="toggleVoiceInput()" title="Speak to Farmi">
+                    <i class="fa-solid fa-microphone" id="farmiMicIcon"></i>
+                </button>
+                <input type="text" id="farmiInput" placeholder="Ask Farmi anything..."
+                    onkeypress="if(event.key==='Enter') sendFarmiMessage()">
+                <button class="farmi-send-btn" onclick="sendFarmiMessage()">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

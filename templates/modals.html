@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="header-content">
+        <h1><i class="fa-solid fa-window-maximize"></i> System Modals</h1>
+        <p>Understanding the interactive feedback mechanisms.</p>
+    </div>
+</section>
+
+<main class="page-content">
+    <div class="modals-showcase">
+        <h2>Feedback Types</h2>
+        <p>CropFlow uses a robust modal system to communicate critical information to the user without leaving the page.
+            Here are the primary feedback states you will encounter:</p>
+
+        <div class="modal-example-grid">
+            <div class="example-card">
+                <div class="example-header success">
+                    <i class="fa-solid fa-check-circle"></i> Success
+                </div>
+                <div class="example-body">
+                    <p>Displayed when data is successfully processed or saved. For example, "Profile Updated" or
+                        "Analysis Complete".</p>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="example-header warning">
+                    <i class="fa-solid fa-triangle-exclamation"></i> Alert
+                </div>
+                <div class="example-body">
+                    <p>Used for non-blocking warnings, such as "Network Slow" or "Sensor calibration recommended".</p>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="example-header error">
+                    <i class="fa-solid fa-circle-xmark"></i> Critical Error
+                </div>
+                <div class="example-body">
+                    <p>Appears when an operation fails to protect data integrity, such as "Connection Lost" or "Invalid
+                        Input".</p>
+                </div>
+            </div>
+
+            <div class="example-card">
+                <div class="example-header info">
+                    <i class="fa-solid fa-circle-info"></i> Information
+                </div>
+                <div class="example-body">
+                    <p>Provides context or help, like explaining what "Soil pH" means within the input form.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

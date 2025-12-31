@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="header-content">
+        <h1><i class="fa-solid fa-code-branch"></i> Output Structure</h1>
+        <p>How we organize AI reasoning into actionable advice.</p>
+    </div>
+</section>
+
+<main class="page-content">
+    <div class="structure-diagram">
+        <h2>The Anatomy of a Recommendation</h2>
+        <p>Our Large Language Model (Google Gemini) doesn't just "talk". It follows a strict XML-like structural
+            protocol to ensure every response provides clear reasoning, actions, and analysis.</p>
+
+        <div class="flow-container">
+            <div class="flow-step">
+                <h3>1. Input Processing</h3>
+                <div class="code-block">
+                    {
+                    "crop": "Wheat",
+                    "moisture": 45,
+                    "temp": 30
+                    ...
+                    }
+                </div>
+            </div>
+
+            <div class="flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+
+            <div class="flow-step">
+                <h3>2. Structured Generation</h3>
+                <div class="code-block">
+                    &lt;reasoning&gt;
+                    SITUATION: Soil moisture is slightly low.
+                    &lt;/reasoning&gt;
+
+                    &lt;answer&gt;
+                    ACTION: Irrigate within 24 hours.
+                    &lt;/answer&gt;
+
+                    &lt;analysis&gt;
+                    Detailed parameter breakdown...
+                    &lt;/analysis&gt;
+                </div>
+            </div>
+
+            <div class="flow-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+
+            <div class="flow-step">
+                <h3>3. User Interface Parsing</h3>
+                <p>The frontend JavaScript parses these tags to create the interactive cards you see:</p>
+                <div class="ui-preview-row">
+                    <span class="badge reasoning">💡 Reasoning</span>
+                    <span class="badge action">✅ Action</span>
+                    <span class="badge analysis">📊 Analysis</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

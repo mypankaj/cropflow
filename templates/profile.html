@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="header-content">
+        <h1><i class="fa-solid fa-user-circle"></i> Farmer Profile</h1>
+        <p>Manage your farm settings and view historical data.</p>
+    </div>
+</section>
+
+<main class="page-content">
+    <div class="profile-container">
+
+        <!-- 1. Create Profile View (Shown if no profile exists) -->
+        <div id="createProfileView" class="create-profile-panel hidden">
+            <div class="create-profile-card">
+                <div class="icon-header">
+                    <i class="fa-solid fa-user-plus"></i>
+                </div>
+                <h2>Create Your Farmer Profile</h2>
+                <p>Personalize your CropFlow experience. Your data is stored locally in your browser.</p>
+
+                <form id="createProfileForm" class="profile-form">
+                    <div class="form-group">
+                        <label>Farmer Name</label>
+                        <input type="text" name="name" placeholder="E.g., Ram Kumar" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location (State)</label>
+                        <select name="location" required>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Primary Crop</label>
+                        <select name="primary_crop" required>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="cta-button full-width">Create Profile</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- 2. Dashboard View (Shown if profile exists) -->
+        <div id="profileView" class="profile-dashboard hidden">
+            <!-- User Sidebar -->
+            <aside class="profile-sidebar">
+                <div class="user-card">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <h3 id="profileName">--</h3>
+                    <p class="user-location" id="profileLocation">--</p>
+                    <div class="user-badge">Premium Member</div>
+                </div>
+
+                <nav class="profile-nav">
+                    <a href="#" class="active"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+                    <a href="#" onclick="alert('Settings coming soon!')"><i class="fa-solid fa-gear"></i> Settings</a>
+                    <a href="#" onclick="alert('Full history coming soon!')"><i class="fa-solid fa-history"></i>
+                        History</a>
+                    <a href="#" id="logoutBtn" class="logout-link"><i class="fa-solid fa-right-from-bracket"></i>
+                        Logout</a>
+                </nav>
+            </aside>
+
+            <!-- Main Content -->
+            <div class="profile-main">
+                <div class="stats-overview">
+                    <div class="stat-box">
+                        <h3>Total Scans</h3>
+                        <span class="value" id="profileScans">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Primary Crop</h3>
+                        <span class="value" id="profileCrop">--</span>
+                    </div>
+                    <div class="stat-box">
+                        <h3>Member Since</h3>
+                        <span class="value" id="profileJoined">Just now</span>
+                    </div>
+                </div>
+
+                <section class="recent-activity">
+                    <h2>Recent Analysis History</h2>
+                    <div class="activity-list" id="activityList">
+                        <!-- Populated by JS -->
+                        <div class="empty-state">
+                            <p>No recent analysis found.</p>
+                            <a href="{{ url_for('home') }}" class="btn-text">Start your first scan</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-header">
+    <div class="header-content">
+        <h1><i class="fa-solid fa-file-invoice"></i> Project Details</h1>
+        <p>The technical architecture and vision behind CropFlow.</p>
+    </div>
+</section>
+
+<main class="page-content">
+    <div class="project-sections">
+        <section class="tech-stack">
+            <h2>Technology Stack</h2>
+            <div class="stack-grid">
+                <div class="stack-item">
+                    <i class="fa-brands fa-python"></i>
+                    <h3>Python Flask</h3>
+                    <p>Robust backend server handling API requests and business logic.</p>
+                </div>
+                <div class="stack-item">
+                    <i class="fa-solid fa-brain"></i>
+                    <h3>Scikit-Learn</h3>
+                    <p>Random Forest Classifier for deterministic crop predictions.</p>
+                </div>
+                <div class="stack-item">
+                    <i class="fa-brands fa-google"></i>
+                    <h3>Google Gemini</h3>
+                    <p>Advanced LLM for generating human-like, context-aware farming advice.</p>
+                </div>
+                <div class="stack-item">
+                    <i class="fa-brands fa-js"></i>
+                    <h3>Vanilla JS</h3>
+                    <p>Lightweight, fast frontend interaction without heavy framework overhead.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="roadmap">
+            <h2>Development Roadmap</h2>
+            <ul class="timeline">
+                <li class="complete">
+                    <div class="marker">Phase 1</div>
+                    <div class="details">Core ML Integration & Basic UI (Completed)</div>
+                </li>
+                <li class="complete">
+                    <div class="marker">Phase 2</div>
+                    <div class="details">LLM Reasoning Integration (Completed)</div>
+                </li>
+                <li class="active">
+                    <div class="marker">Phase 3</div>
+                    <div class="details">Responsive Design & Enhanced UX (Current)</div>
+                </li>
+                <li>
+                    <div class="marker">Phase 4</div>
+                    <div class="details">Regional Language Support & Voice Interface (Future)</div>
+                </li>
+            </ul>
+        </section>
+    </div>
+</main>
+{% endblock %}

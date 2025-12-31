@@ -1,0 +1,422 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero fade-in">
+    <h1>
+        <span class="logo-icon">🌾</span>
+        CropFlow
+    </h1>
+    <p class="tagline">Smart Decisions for Healthy Crops</p>
+    <p class="subtitle">AI-powered irrigation & fertilization guidance for Indian farmers</p>
+</section>
+
+<main>
+    <!-- Farm Input Section -->
+    <section class="panel input-panel fade-in">
+        <h2><i class="fa-solid fa-seedling"></i> Tell Us About Your Farm</h2>
+
+        <form id="farmForm">
+            <!-- Crop Information Group -->
+            <div class="form-section">
+                <h3 class="section-title"><i class="fa-solid fa-leaf"></i> Crop Details</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-plant-wilt"></i> Crop Type</label>
+                        <select name="crop_type" required>
+                            <option value="Wheat">🌾 Wheat</option>
+                            <option value="Rice">🍚 Rice</option>
+                            <option value="Cotton">🧵 Cotton</option>
+                            <option value="Maize">🌽 Maize</option>
+                            <option value="Sugarcane">🎋 Sugarcane</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-calendar-days"></i> Season</label>
+                        <select name="season" required>
+                            <option value="Kharif">🌧️ Kharif (Monsoon)</option>
+                            <option value="Rabi">❄️ Rabi (Winter)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-spa"></i> Growth Stage</label>
+                        <select name="growth_stage" required>
+                            <option value="Germination">🌱 Germination</option>
+                            <option value="Vegetative">🌿 Vegetative</option>
+                            <option value="Tillering">🌾 Tillering</option>
+                            <option value="Flowering">🌸 Flowering</option>
+                            <option value="Grain Filling">🌰 Grain Filling</option>
+                            <option value="Boll Formation">🔵 Boll Formation</option>
+                            <option value="Ripening">🟡 Ripening</option>
+                            <option value="Maturity">🟤 Maturity</option>
+                            <option value="Harvesting">🚜 Harvesting</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Location & Soil Group -->
+            <div class="form-section">
+                <h3 class="section-title"><i class="fa-solid fa-location-dot"></i> Location & Soil</h3>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-map-location-dot"></i> State</label>
+                        <select name="state" required>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="West Bengal">West Bengal</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-mountain"></i> Soil Type</label>
+                        <select name="soil_type" required>
+                            <option value="Alluvial">Alluvial</option>
+                            <option value="Black">Black (Regur)</option>
+                            <option value="Loamy">Loamy</option>
+                            <option value="Red">Red</option>
+                            <option value="Clayey">Clayey</option>
+                            <option value="Sandy">Sandy</option>
+                            <option value="Laterite">Laterite</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-faucet-drip"></i> Irrigation Type</label>
+                        <select name="irrigation_type" required>
+                            <option value="Canal">🚿 Canal</option>
+                            <option value="Drip">💧 Drip</option>
+                            <option value="Sprinkler">🌧️ Sprinkler</option>
+                            <option value="Flood">🌊 Flood</option>
+                            <option value="Tube Well">🔧 Tube Well</option>
+                            <option value="Borewell">⚙️ Borewell</option>
+                            <option value="Rainfed">☔ Rainfed</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sensor Readings Group -->
+            <div class="form-section">
+                <h3 class="section-title"><i class="fa-solid fa-gauge-high"></i> Today's Readings</h3>
+                <div class="form-grid sensor-grid">
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-droplet"></i> Soil Moisture (%)</label>
+                        <input type="number" name="soil_moisture_pct" value="45" min="0" max="100" step="1">
+                        <span class="input-hint">0-100%</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-temperature-high"></i> Air Temp (°C)</label>
+                        <input type="number" name="air_temperature_c" value="30" step="0.1" min="-10" max="55">
+                        <span class="input-hint">-10 to 55°C</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-temperature-low"></i> Soil Temp (°C)</label>
+                        <input type="number" name="soil_temperature_c" value="28" step="0.1" min="0" max="50">
+                        <span class="input-hint">0 to 50°C</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-wind"></i> Humidity (%)</label>
+                        <input type="number" name="humidity_pct" value="60" min="0" max="100" step="1">
+                        <span class="input-hint">0-100%</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-cloud-rain"></i> Rainfall (mm)</label>
+                        <input type="number" name="rainfall_mm" value="100" min="0" max="500" step="1">
+                        <span class="input-hint">0-500mm</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label><i class="fa-solid fa-vial"></i> Soil pH</label>
+                        <input type="number" name="soil_ph" value="6.5" step="0.1" min="0" max="14">
+                        <span class="input-hint">0-14 scale</span>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="analyze-btn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Get Today's Advice</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </form>
+    </section>
+
+    <!-- Results Section -->
+    <section class="panel results-panel hidden" id="resultsPanel">
+
+        <!-- ML Predictions Header -->
+        <div class="results-header">
+            <h2><i class="fa-solid fa-chart-simple"></i> Today's Assessment</h2>
+            <span class="powered-by">AI-Powered Analysis</span>
+        </div>
+
+        <!-- ML Gauge Cards -->
+        <div class="gauge-container">
+            <div class="gauge-card" id="waterCard">
+                <div class="gauge-icon water-icon">
+                    <i class="fa-solid fa-droplet"></i>
+                </div>
+                <div class="gauge-info">
+                    <h3>Water Requirement</h3>
+                    <div class="gauge-bar">
+                        <div class="gauge-fill" id="waterGauge"></div>
+                    </div>
+                    <div class="gauge-value" id="waterVal">--</div>
+                </div>
+                <div class="gauge-tooltip">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span class="tooltip-text">Based on soil moisture, weather, and crop needs</span>
+                </div>
+            </div>
+
+            <div class="gauge-card" id="fertCard">
+                <div class="gauge-icon fert-icon">
+                    <i class="fa-solid fa-flask"></i>
+                </div>
+                <div class="gauge-info">
+                    <h3>Fertilizer Need</h3>
+                    <div class="gauge-bar">
+                        <div class="gauge-fill" id="fertGauge"></div>
+                    </div>
+                    <div class="gauge-value" id="fertVal">--</div>
+                </div>
+                <div class="gauge-tooltip">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span class="tooltip-text">Nutrient requirement for current growth stage</span>
+                </div>
+            </div>
+
+            <div class="gauge-card" id="stressCard">
+                <div class="gauge-icon stress-icon">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <div class="gauge-info">
+                    <h3>Crop Stress Level</h3>
+                    <div class="gauge-bar">
+                        <div class="gauge-fill" id="stressGauge"></div>
+                    </div>
+                    <div class="gauge-value" id="stressVal">--</div>
+                </div>
+                <div class="gauge-tooltip">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span class="tooltip-text">Plant health based on current conditions</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Insight Section -->
+        <div class="ai-section">
+            <div class="ai-header">
+                <div class="ai-avatar">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <div class="ai-title">
+                    <h3>CropFlow Advisor</h3>
+                    <span class="ai-status"><span class="status-dot"></span> Powered by Google Gemini</span>
+                </div>
+            </div>
+
+            <!-- Loading State -->
+            <div class="ai-loading hidden" id="aiLoader">
+                <div class="loading-spinner"></div>
+                <span>Analyzing your farm conditions...</span>
+            </div>
+
+            <!-- AI Response -->
+            <div class="ai-response" id="aiResponse">
+                <!-- Reasoning Section -->
+                <div class="response-card reasoning-card hidden" id="reasoningCard">
+                    <div class="card-header">
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <h4>What's Happening</h4>
+                    </div>
+                    <div class="card-content" id="reasoningContent">
+                        <!-- Content injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Action Section -->
+                <div class="response-card action-card hidden" id="actionCard">
+                    <div class="card-header">
+                        <i class="fa-solid fa-clipboard-check"></i>
+                        <h4>What You Should Do Today</h4>
+                    </div>
+                    <div class="card-content" id="actionContent">
+                        <!-- Content injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Analysis Section -->
+    <section class="panel analysis-panel hidden" id="analysisPanel">
+        <div class="results-header">
+            <h2><i class="fa-solid fa-magnifying-glass-chart"></i> Detailed Comparison</h2>
+            <span class="powered-by">Your Farm vs Ideal</span>
+        </div>
+
+        <div class="analysis-grid">
+            <!-- Chart Column -->
+            <div class="chart-container">
+                <h3>Condition Comparison</h3>
+                <div class="canvas-wrapper">
+                    <canvas id="comparisonChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Text Column - Collapsible Accordion -->
+            <div class="analysis-text-container accordion-card">
+                <div class="card-header accordion-header" onclick="toggleAccordion(this)">
+                    <i class="fa-solid fa-file-medical-alt"></i>
+                    <h4>Deep Analysis</h4>
+                    <i class="fa-solid fa-chevron-down accordion-icon"></i>
+                </div>
+                <div class="card-content accordion-content" id="analysisContent">
+                    <p class="placeholder-text">Generating detailed analysis...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Weather Section (NEW) -->
+    <section class="panel weather-panel hidden" id="weatherPanel">
+        <div class="results-header">
+            <h2><i class="fa-solid fa-cloud-sun"></i> Weather Report</h2>
+            <span class="powered-by" id="weatherSource">Real-time Data</span>
+        </div>
+
+        <!-- Current Weather -->
+        <div class="current-weather-card" id="currentWeather">
+            <div class="weather-main">
+                <div class="weather-icon-large" id="weatherIconLarge">
+                    <i class="fa-solid fa-sun"></i>
+                </div>
+                <div class="weather-temp">
+                    <span class="temp-value" id="currentTemp">--</span>
+                    <span class="temp-unit">°C</span>
+                </div>
+                <div class="weather-condition" id="currentCondition">Loading...</div>
+            </div>
+            <div class="weather-details">
+                <div class="weather-detail">
+                    <i class="fa-solid fa-droplet"></i>
+                    <span>Humidity</span>
+                    <strong id="currentHumidity">--%</strong>
+                </div>
+                <div class="weather-detail">
+                    <i class="fa-solid fa-wind"></i>
+                    <span>Wind</span>
+                    <strong id="currentWind">-- km/h</strong>
+                </div>
+                <div class="weather-detail">
+                    <i class="fa-solid fa-cloud-rain"></i>
+                    <span>Rain Chance</span>
+                    <strong id="currentRain">--%</strong>
+                </div>
+            </div>
+            <div class="weather-location" id="weatherLocation">
+                <i class="fa-solid fa-location-dot"></i> <span>--</span>
+            </div>
+        </div>
+
+        <!-- 4-Day Forecast -->
+        <div class="forecast-container">
+            <h3><i class="fa-solid fa-calendar-days"></i> 4-Day Forecast</h3>
+            <div class="forecast-grid" id="forecastGrid">
+                <!-- Forecast cards injected by JS -->
+            </div>
+        </div>
+
+        <!-- Weather Advice Section -->
+        <div class="weather-advice-section accordion-card">
+            <div class="card-header accordion-header" onclick="toggleAccordion(this)">
+                <i class="fa-solid fa-tractor"></i>
+                <h4>Weather-Based Farming Advice</h4>
+                <i class="fa-solid fa-chevron-down accordion-icon"></i>
+            </div>
+            <div class="card-content accordion-content" id="weatherAdviceContent">
+                <!-- Weather Impact -->
+                <div class="advice-section" id="weatherImpact">
+                    <h5><i class="fa-solid fa-cloud-sun-rain"></i> Weather Impact</h5>
+                    <p class="placeholder-text">Analyzing weather impact...</p>
+                </div>
+                <!-- Recommendations -->
+                <div class="advice-section" id="weatherRecommendations">
+                    <h5><i class="fa-solid fa-clipboard-list"></i> Recommendations</h5>
+                    <div class="recommendations-list"></div>
+                </div>
+                <!-- Warning -->
+                <div class="advice-section warning-section hidden" id="weatherWarning">
+                    <h5><i class="fa-solid fa-triangle-exclamation"></i> Weather Alert</h5>
+                    <p></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust Section -->
+    <section class="trust-section hidden" id="trustSection">
+        <h3><i class="fa-solid fa-shield-halved"></i> Why You Can Trust CropFlow</h3>
+        <div class="trust-badges">
+            <div class="trust-badge">
+                <i class="fa-solid fa-database"></i>
+                <span>50,000+ Historical Records</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fa-solid fa-brain"></i>
+                <span>ML Trained for Indian Crops</span>
+            </div>
+            <div class="trust-badge">
+                <i class="fa-solid fa-eye"></i>
+                <span>Explainable AI (No Black Box)</span>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Export Section (PDF + DOCX) -->
+    <section class="panel pdf-export-section hidden" id="pdfExportSection">
+        <div class="pdf-export-container">
+            <div class="pdf-export-info">
+                <i class="fa-solid fa-file-arrow-down"></i>
+                <div>
+                    <h3>Download Full Report</h3>
+                    <p>Get a comprehensive report with all analysis, advice, and recommendations</p>
+                </div>
+            </div>
+            <div class="export-buttons">
+                <button class="docx-export-btn" onclick="generateDOCXReport()">
+                    <i class="fa-solid fa-file-word"></i>
+                    <span>DOCX (Native Language)</span>
+                </button>
+                <button class="pdf-export-btn" onclick="generatePDFReport()">
+                    <i class="fa-solid fa-file-pdf"></i>
+                    <span>PDF (English Only)</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+</main>
+{% endblock %}
